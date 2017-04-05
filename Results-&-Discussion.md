@@ -1,0 +1,8 @@
+We have found that the use of hybrid methods as opposed to pure Eulerian methods for fluid simulation allows for the capture of highly detailed behavior in the fluid. Our method is not limited by the grid resolution since the fundamental representation of the fluid is the set of particles. This allows us to perform simulations at a relatively low grid resolution while still producing detailed surfaces, saving both time and memory. Our method also captures the detail in splashes with greater accuracy than Eulerian methods.
+
+There is however a drawback to our method; the surface reconstruction from a set of particles, e.g. a point cloud, is harder to perform than that of a level set and the complexity of the generated surfaces create a larger number of polygons. The complexity of the surface can be somewhat simplified by setting a limit on the number of particles that must be present in a voxel to generate a surface. This will however reduce the detail in fine features such as splashes and a trade-off must be made between detail and complexity.
+
+Our implementation is able to perform simulations in a relatively short time even as the number of particles increase. This is mainly due to clever data structures and a mindfulness of how the cache memory and caching works. As table 2 clearly shows, the bulk of the time it takes to produce a frame is spent on rendering and surface reconstruction. We have noted that as the complexity of our simulation data increases, e.g. when large splashes occur, the reconstruction phase takes longer and produces more complex geometry with a larger amount of polygons.
+
+## Possible improvements
+
