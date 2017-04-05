@@ -1,0 +1,1 @@
+This was the first successful technique that allowed incompressible fluids to flow properly without too much distortion requiring the calculations to be “reset” by hand as with the Particle-In-Cell method.
